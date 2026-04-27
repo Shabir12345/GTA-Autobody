@@ -11,6 +11,7 @@ import { FAQ } from './components/FAQ';
 import { ContactForm } from './components/ContactForm';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
+import { Analytics } from "@vercel/analytics/react"
 
 // --- Custom Cursor ---
 const CustomCursor = () => {
@@ -152,6 +153,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-black text-zinc-100 selection:bg-orange-500 selection:text-black">
+      <Analytics />
       {/* Noise Overlay */}
       <div className="fixed inset-0 pointer-events-none z-[9998] opacity-[0.03] mix-blend-overlay">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-100 contrast-150" />
