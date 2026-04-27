@@ -1,0 +1,13 @@
+{
+  "name": "GTA Autobody - Elite Collision Repair Toronto",
+  "description": "High-performance collision repair and professional paint services in Toronto and the GTA. Expert insurance claim assistance and OEM-grade workmanship.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "High-converting landing page",
+    "Local SEO optimized",
+    "AI Search (LLM) ready",
+    "Insurance claim integration"
+  ]
+}
