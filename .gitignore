@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Vite SSR bundle, written and removed by scripts/prerender.mjs
+.ssr-build/
+
+# Local screenshots and profiling output
+.audit/

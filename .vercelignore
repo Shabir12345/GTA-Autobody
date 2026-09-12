@@ -1,0 +1,5 @@
+# Source images; only the generated derivatives in public/images are served.
+assets-src
+# Local verification artifacts.
+.audit
+tests

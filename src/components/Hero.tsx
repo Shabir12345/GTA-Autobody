@@ -1,92 +1,124 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Star, Phone } from 'lucide-react';
-import { BUSINESS_INFO } from '../data';
+import { ArrowRight, Star } from 'lucide-react';
+import { BUSINESS_INFO, TRUST_POINTS, UNVERIFIED_CLAIMS } from '../data';
 import { Magnetic } from './Magnetic';
+import { Picture } from './Picture';
 
 export const Hero = () => {
+  const { reviews, established } = UNVERIFIED_CLAIMS;
+  const yearsOpen = new Date().getFullYear() - established.year;
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
-      {/* Background Image with Parallax effect */}
+    <section className="relative flex min-h-screen items-center overflow-hidden pt-20">
       <div className="absolute inset-0 z-0">
-        <motion.img 
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.4 }}
-          transition={{ duration: 1.5 }}
-          src="/images/hero.png" 
-          alt="Luxury Car detailing" 
-          className="w-full h-full object-cover grayscale transition-all duration-1000"
+        <Picture
+          name="hero"
+          alt=""
+          priority
+          className="h-full w-full object-cover opacity-40 grayscale"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black via-black/80 to-transparent" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-transparent to-transparent" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-20 w-full">
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+          <p
+            className="mb-8 inline-flex w-fit items-center gap-2 rounded-full border border-orange-500/20
+                       bg-orange-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-orange-400"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[10px] font-mono tracking-widest uppercase mb-8 w-fit">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-orange-500"></span>
-              </span>
-              Premium Collision Center
-            </div>
-            
-            <h1 className="text-6xl lg:text-8xl font-bold tracking-tight text-white leading-[0.9] mb-8">
-              Your accident <br /> 
-              <span className="text-zinc-600 font-serif italic">wasn't planned.</span> <br /> 
-              Your recovery <span className="text-orange-500">should be.</span>
-            </h1>
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-orange-500" />
+            </span>
+            Collision repair in {BUSINESS_INFO.city}
+          </p>
 
-            <p className="text-xl text-zinc-400 mb-12 max-w-xl leading-relaxed font-light">
-              Elite collision repair for GTA drivers who demand perfection. From structural restoration to factory-grade finishing, we restore more than just your vehicle—we restore your peace of mind.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 items-center">
-              <Magnetic>
-                <a href="#quote" className="w-full sm:w-auto bg-orange-500 text-black px-10 py-5 rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-orange-600 transition-all group active:scale-95 shadow-2xl shadow-orange-500/20">
-                  Get My Free Estimate
-                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a href="#work" className="w-full sm:w-auto px-10 py-5 rounded-xl font-bold text-white border border-zinc-800 hover:bg-zinc-900 transition-all flex items-center justify-center gap-3 active:scale-95">
-                  Explore Our Work
-                </a>
-              </Magnetic>
-            </div>
+          <h1 className="mb-8 text-5xl font-bold leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-8xl">
+            Your accident <br />
+            <span className="font-serif italic text-zinc-500">wasn’t planned.</span> <br />
+            Your repair <span className="text-orange-500">should be.</span>
+          </h1>
 
-            <div className="mt-20 flex flex-wrap gap-12 items-center">
-              <div className="flex items-center gap-4">
-                <div className="flex gap-0.5">
-                  {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-orange-500 text-orange-500" />)}
-                </div>
-                <div className="h-8 w-px bg-zinc-800" />
-                <p className="text-xs font-mono uppercase tracking-widest text-zinc-500">4.9 Google Rating</p>
-              </div>
-              
-              <div className="flex items-center gap-4">
-                <div className="text-2xl font-bold text-white">15+</div>
-                <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-widest leading-tight">Years of <br/> Excellence</p>
-              </div>
-            </div>
-          </motion.div>
+          <p className="mb-12 max-w-xl text-lg font-light leading-relaxed text-zinc-300 sm:text-xl">
+            Collision and paint work at {BUSINESS_INFO.street} in {BUSINESS_INFO.city}. We write
+            the estimate, deal with your insurer, and put the car back to the way it should be.
+          </p>
+
+          <div className="flex flex-col items-stretch gap-6 sm:flex-row sm:items-center">
+            <Magnetic>
+              <a
+                href="#quote"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-orange-500 px-10 py-5
+                           font-bold text-black shadow-2xl shadow-orange-500/20 transition-all
+                           hover:bg-orange-400 active:scale-95 sm:w-auto"
+              >
+                Get a free estimate
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href="#services"
+                className="flex w-full items-center justify-center gap-3 rounded-xl border border-zinc-700
+                           px-10 py-5 font-bold text-white transition-all hover:bg-zinc-900
+                           active:scale-95 sm:w-auto"
+              >
+                See what we do
+              </a>
+            </Magnetic>
+          </div>
+
+          <ul className="mt-20 flex flex-wrap items-center gap-x-10 gap-y-6">
+            {/*
+              The Google rating and the years-in-business figure are gated in
+              data.ts until the shop confirms them, so the page never publishes
+              a number nobody has verified. Until then, state plain facts.
+            */}
+            {reviews.verified && (
+              <li className="flex items-center gap-4">
+                <span className="flex gap-0.5" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} className="h-4 w-4 fill-orange-500 text-orange-500" />
+                  ))}
+                </span>
+                <span className="h-8 w-px bg-zinc-800" aria-hidden="true" />
+                <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+                  {reviews.rating} on Google
+                  {reviews.count > 0 && ` · ${reviews.count} reviews`}
+                </span>
+              </li>
+            )}
+
+            {established.verified && (
+              <li className="flex items-center gap-4">
+                <span className="text-2xl font-bold text-white">{yearsOpen}+</span>
+                <span className="font-mono text-[10px] uppercase leading-tight tracking-widest text-zinc-400">
+                  Years in <br /> business
+                </span>
+              </li>
+            )}
+
+            {TRUST_POINTS.map((point) => (
+              <li
+                key={point}
+                className="font-mono text-[10px] uppercase tracking-widest text-zinc-400"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {/* Side scroll indicator */}
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-20"
+      <div
+        aria-hidden="true"
+        className="absolute bottom-12 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3"
       >
-        <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">Scroll to explore</span>
-        <div className="w-px h-12 bg-gradient-to-b from-orange-500 to-transparent" />
-      </motion.div>
+        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+          Scroll
+        </span>
+        <span className="h-12 w-px bg-gradient-to-b from-orange-500 to-transparent" />
+      </div>
     </section>
   );
 };

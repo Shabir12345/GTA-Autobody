@@ -1,41 +1,50 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { SectionHeading } from './SectionHeading';
+import { Reveal } from './Reveal';
 import { PROCESS } from '../data';
 
 export const Process = () => {
   return (
-    <section id="process" className="py-32 bg-zinc-950">
+    <section id="process" aria-labelledby="process-heading" className="bg-zinc-950 py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading 
-          badge="Our Workflow"
-          title="Seamless from _Impact to Ignition._"
-          subtitle="We’ve engineered a streamlined process that minimizes your downtime and maximizes the quality of your vehicle's restoration."
+        <SectionHeading
+          id="process-heading"
+          badge="How it works"
+          title="From the first call to _picking it up._"
+          subtitle="Five steps, so you know where your car is and what happens next."
           center
         />
 
         <div className="relative mt-32">
-          {/* Connector Line */}
-          <div className="hidden lg:block absolute top-10 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 lg:gap-8">
+          <div
+            aria-hidden="true"
+            className="absolute left-[10%] right-[10%] top-10 hidden h-px bg-gradient-to-r
+                       from-transparent via-zinc-800 to-transparent lg:block"
+          />
+
+          <ol className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
             {PROCESS.map((item, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="relative z-10 text-center group"
+              <Reveal
+                as="li"
+                key={item.step}
+                delay={idx * 100}
+                className="group relative z-10 text-center"
               >
-                <div className="mx-auto w-20 h-20 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-xl font-bold text-zinc-600 transition-all duration-500 group-hover:border-orange-500 group-hover:text-orange-500 group-hover:shadow-[0_0_30px_rgba(249,115,22,0.2)] mb-8">
+                <span
+                  className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full
+                             border border-zinc-800 bg-zinc-900 text-xl font-bold text-zinc-500
+                             transition-all duration-500 group-hover:border-orange-500
+                             group-hover:text-orange-500
+                             group-hover:shadow-[0_0_30px_rgba(249,115,22,0.2)]"
+                >
                   {item.step}
-                </div>
-                <h4 className="text-lg font-bold text-white mb-4 tracking-tight group-hover:text-orange-500 transition-colors">{item.title}</h4>
-                <p className="text-[11px] text-zinc-500 px-4 font-light leading-relaxed">{item.desc}</p>
-              </motion.div>
+                </span>
+                <h3 className="mb-4 text-lg font-bold tracking-tight text-white transition-colors group-hover:text-orange-500">
+                  {item.title}
+                </h3>
+                <p className="px-4 text-xs font-light leading-relaxed text-zinc-400">{item.desc}</p>
+              </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

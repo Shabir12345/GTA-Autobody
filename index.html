@@ -1,14 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GTA Autobody | Elite Collision Repair & Paint Toronto</title>
-    <meta name="description" content="Toronto's premium autobody shop at 9 Tangiers Rd. Expert collision repair, professional paint jobs, and direct insurance billing. Free quotes in 15 minutes." />
+
+    <title>GTA Autobody | Collision Repair &amp; Paint in North York, Toronto</title>
+    <meta
+      name="description"
+      content="Collision repair and paint at 9 Tangiers Rd, North York. We write a free estimate, coordinate your insurance claim, and repair the vehicle to the manufacturer's procedures. Call 416-474-1615."
+    />
+    <link rel="canonical" href="https://www.gtaautobody.ca/" />
+    <meta name="theme-color" content="#f97316" />
+
+    <!-- Social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GTA Autobody" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content="https://www.gtaautobody.ca/" />
+    <meta property="og:title" content="GTA Autobody | Collision Repair &amp; Paint in North York" />
+    <meta
+      property="og:description"
+      content="Collision repair and paint at 9 Tangiers Rd, North York. Free estimates, insurance claims coordinated."
+    />
+    <meta property="og:image" content="https://www.gtaautobody.ca/images/hero.webp" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="A vehicle being refinished at GTA Autobody in North York." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      Fonts are linked here rather than @import-ed from the stylesheet. An
+      @import inside index.css forced the browser to download and parse the CSS
+      before it even discovered the font request, serialising four round trips
+      before any text could paint.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@1,600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+
+    <!-- The hero image is the LCP element, so start it in the first request wave. -->
+    <link rel="preload" as="image" href="/images/hero.avif" type="image/avif" fetchpriority="high" />
+
+    <script>
+      // Marks that scripting is available, which gates the scroll-reveal styles.
+      // Without it every revealed section would sit at opacity 0 for anyone
+      // whose JavaScript failed to load.
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

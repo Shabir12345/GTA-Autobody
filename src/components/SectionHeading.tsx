@@ -1,54 +1,56 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { Reveal } from './Reveal';
 
 interface SectionHeadingProps {
   badge: string;
+  /** Words wrapped in underscores render in the serif italic accent face. */
   title: string;
   subtitle?: string;
-  light?: boolean;
   center?: boolean;
+  /** id for the heading, so sections can be labelled by it. */
+  id?: string;
 }
 
-export const SectionHeading: React.FC<SectionHeadingProps> = ({ 
-  badge, 
-  title, 
-  subtitle, 
-  light = false,
-  center = false 
+/** Splits "Repair services for _every impact._" into plain and accent runs. */
+function renderTitle(title: string) {
+  return title.split(/(_[^_]+_)/g).map((chunk, i) => {
+    if (chunk.startsWith('_') && chunk.endsWith('_') && chunk.length > 2) {
+      return (
+        <span key={i} className="font-serif italic text-zinc-500">
+          {chunk.slice(1, -1)}
+        </span>
+      );
+    }
+    return <React.Fragment key={i}>{chunk}</React.Fragment>;
+  });
+}
+
+export const SectionHeading: React.FC<SectionHeadingProps> = ({
+  badge,
+  title,
+  subtitle,
+  center = false,
+  id,
 }) => {
   return (
     <div className={`mb-16 ${center ? 'text-center' : ''}`}>
-      <motion.span 
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        className="text-[10px] font-mono text-orange-500 uppercase tracking-[0.4em] mb-4 block"
-      >
+      <Reveal as="span" axis="x" className="mb-4 block font-mono text-[10px] uppercase tracking-[0.4em] text-orange-500">
         {badge}
-      </motion.span>
-      <motion.h2 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.1 }}
-        className={`text-4xl lg:text-5xl font-bold tracking-tight leading-tight ${light ? 'text-white' : 'text-white'}`}
-      >
-        {title.split(' ').map((word, i) => (
-          word.includes('_') ? 
-            <span key={i} className="text-zinc-500 italic font-serif"> {word.replace('_', '')} </span> : 
-            <span key={i}>{word} </span>
-        ))}
-      </motion.h2>
-      {subtitle && (
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-zinc-400 mt-6 max-w-2xl text-lg font-light leading-relaxed mx-auto"
+      </Reveal>
+      <Reveal delay={100}>
+        <h2
+          id={id}
+          className="text-4xl font-bold leading-tight tracking-tight text-white lg:text-5xl"
         >
-          {subtitle}
-        </motion.p>
+          {renderTitle(title)}
+        </h2>
+      </Reveal>
+      {subtitle && (
+        <Reveal delay={200}>
+          <p className="mx-auto mt-6 max-w-2xl text-lg font-light leading-relaxed text-zinc-300">
+            {subtitle}
+          </p>
+        </Reveal>
       )}
     </div>
   );
